@@ -10,7 +10,7 @@ Local persistence uses bounded SQLite adapters. Sender-side state is kept separa
 
 ## Transport
 
-Current integration work uses authenticated IPv4 loopback HTTP as a deliberately narrow reference transport. Transport success alone is not treated as evidence of semantic acceptance or durable receipt.
+Current integration work uses authenticated IPv4 loopback HTTP as a deliberately narrow reference transport.
 
 ## Authority checks
 
@@ -18,7 +18,7 @@ Before a protected operation proceeds, the runtime rechecks that the exact use b
 
 ## Query lifecycle
 
-A Query begins as an unresolved gap in shared understanding. It is registered before delivery and must be durably acknowledged by the receiving side before it can contribute to later shared state. Each stage can be verified and resumed independently rather than disappearing inside one opaque transaction.
+A Query begins as an unresolved gap in shared understanding. It is registered before delivery and must be durably acknowledged by the receiving side before it can contribute to later shared state. Each stage can be verified and resumed independently.
 
 ## Evidence discipline
 
@@ -46,5 +46,4 @@ StrataDOME’s stated focus is the combination of attributable inference, persis
 
 ## Public specification boundary
 
-The descriptions here explain roles, relationships and selected implementation behavior. Normative record schemas, complete state-transition rules and a reproducible definition of the inference procedure are not published in this repository. It is therefore not currently sufficient to build an  
-interoperable implementation or verify full conformance from public materials alone. Published test summaries provide bounded evidence, not a substitute for those artifacts.
+The descriptions here explain roles, relationships and selected implementation behavior. Normative record schemas, complete state-transition rules and a reproducible definition of the inference procedure are not published in this repository. It is therefore not currently sufficient to build an interoperable implementation or verify full conformance from public materials alone. Published test summaries provide bounded evidence, not a substitute for those artifacts.

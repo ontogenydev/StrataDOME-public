@@ -6,13 +6,13 @@
 
 **Strategic Distributed Operational Mapping & Epistemics**
 
-StrataDOME is a cross-sovereign epistemic protocol under development by ONTOGENY. It is designed to support distributed cognition across autonomous institutional and technical domains, enabling cross-domain inference under explicit constraints on disclosure, derivation and authority.
+StrataDOME is a cross-sovereign epistemic protocol under development by [ONTOGENY](https://ontogenyai.com "Open link"). It is designed to support distributed cognition across autonomous institutional and technical domains, enabling cross-domain inference under explicit constraints on disclosure, derivation and authority.
 
 ## Purpose
 
 Operational conditions cross institutional boundaries, while evidence remains distributed among organizations, sensors and human participants. Relationships among these partial observations may reveal dependencies and emerging conditions not apparent in isolation.
 
-StrataDOME addresses the computational problem of reasoning across those relationships while retaining the provenance, uncertainty and authority constraints of the contributing domains. Its objective is shared situational understanding that can develop across institutions without requiring centralized custody of their protected source material or consolidation of their decision rights.
+StrataDOME is designed to reason across those relationships while retaining the contributing domains’ provenance, uncertainty and authority constraints. Its objective is shared situational understanding without centralizing protected source material or consolidating decision rights.
 
 ## Architectural approach
 
@@ -43,10 +43,6 @@ This repository contains public documentation of the architecture, design princi
 - [Implementation status](https://github.com/ontogenydev/StrataDOME-public/blob/main/docs/implementation-status.md "Open link"): implemented capabilities and outstanding validation
 - [Validation evidence](docs/validation.md): dated test results, their scope and outstanding evaluation
 - [Technical overview](https://github.com/ontogenydev/StrataDOME-public/blob/main/docs/technical-overview.md "Open link"): further technical description
-
-## ONTOGENY
-
-StrataDOME is developed by [ONTOGENY](https://ontogenyai.com "Open link").
 
 ## Rights and permissions
 

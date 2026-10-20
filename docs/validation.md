@@ -21,7 +21,7 @@ The repository’s specification and traceability validator completed with:
 - 0 warnings
 - 1 notice: a registered extraction-package archive was not present in the repository
 
-These results establish that the checkpoint passed the checks enforced by that validator. They do not independently establish the correctness of the specification or the implementation’s compliance with every requirement. The archive notice is retained here as part of the reported result.
+Passing these checks does not independently establish specification correctness or compliance with every requirement.
 
 ## Focused implementation tests
 

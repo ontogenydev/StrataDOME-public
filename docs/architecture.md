@@ -12,7 +12,7 @@ Signals are attributable epistemic acts through which a domain makes a contribut
 
 ## Fields
 
-Fields are emergent shared epistemic contexts constituted from attributable evidence under the rules governing participation. They provide a context in which contributions can be related and assessed together. Their formation requires a justified basis in the evidence; an administrative boundary or a named scenario alone does not establish one.
+Fields are emergent shared epistemic contexts in which attributable contributions are related and assessed under participation rules. Their constitution requires a justified evidential basis; an administrative boundary or named scenario alone is insufficient.
 
 ## Queries
 
@@ -28,11 +28,9 @@ Provenance connects contributions and derived claims to their sources, transform
 
 ## Interferometric cognition
 
-Interferometric cognition examines agreement, disagreement and dependence among partial views. Agreement must be assessed against shared sources and derivations before it can count as independent corroboration. Disagreement may reveal incompatible assumptions, differences in context or unresolved uncertainty. These relationships support higher-order hypotheses and generate further Queries, creating a recursive process of observation, comparison, inference and inquiry.
+Interferometric cognition evaluates agreement, disagreement and dependence among permitted contributions, using their attribution, context, uncertainty and available derivation relationships. Agreement must be checked for shared sources and derivations before it counts as independent corroboration. Disagreement may expose incompatible assumptions, contextual differences or unresolved uncertainty. The intended outputs are supportable higher-order hypotheses, explicit unresolved differences and Queries that distinguish remaining interpretations. Returned contributions enter further evaluation, making observation, comparison, inference and inquiry recursive.
 
-## Scope of the inference description
-
-At the level described here, interferometry takes permitted contributions together with their attribution, context, uncertainty and available derivation relationships. It evaluates how those contributions support or conflict with an interpretation, whether apparent corroboration has a shared basis, and which unresolved question would distinguish the remaining interpretations. The intended outputs are supportable hypotheses, explicit unresolved differences and further Queries. The term names this relational reasoning process; it does not by itself identify a particular estimator or mathematical operator.
+The term names a relational reasoning process, not a particular estimator or mathematical operator.
 
 For example, two organizations repeating one sensor report provide two accounts but not necessarily two independent observations. A separately obtained observation may add corroboration, while a conflicting observation may require checking time, scope or interpretation. This is an illustration of the intended reasoning, not a measured result or an executable algorithm. The public documentation does not specify scoring functions, dependence thresholds or confidence calibration sufficient to reproduce that computation.
 

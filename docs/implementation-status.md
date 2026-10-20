@@ -1,6 +1,6 @@
 # Implementation status
 
-StrataDOME is under active implementation. The codebase includes mechanisms for attributable information exchange, controlled disclosure, persistent protocol state and cross-domain inquiry. Component implementation and focused testing are ahead of complete end-to-end validation.
+StrataDOME is under active implementation; end-to-end validation remains incomplete.
 
 ## Implemented component capabilities
 
@@ -12,9 +12,7 @@ StrataDOME is under active implementation. The codebase includes mechanisms for 
 
 ## Validation to date
 
-Focused tests in the published validation snapshot cover record bindings, Query lifecycle records and delivery-interface contracts. Their results provide evidence for the behaviors and conditions exercised by those tests; they do not establish broader persistence or runtime authority enforcement, or successful operation of the complete cross-domain lifecycle.
-
-The [validation snapshot](validation.md) reports 81 focused tests and 10 specification and traceability checks passed at a dated checkpoint. The summary distinguishes these component results from benchmarks, independent evaluation and complete lifecycle validation.
+The [2026-10-03 validation snapshot](validation.md) reports 81 focused tests and 10 specification and traceability checks passed. The tests cover record bindings, Query lifecycle records and delivery-interface contracts. They support only the behaviors and conditions exercised, not broader persistence or runtime authority enforcement, or a complete cross-domain lifecycle. The snapshot provides neither benchmarks nor independent evaluation.
 
 ## Current integration objective
 

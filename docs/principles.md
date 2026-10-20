@@ -1,6 +1,6 @@
 # Design principles
 
-StrataDOME’s design is organized around a central problem: how to derive knowledge across autonomous domains while preserving the distinctions that make their contributions interpretable and their participation legitimate. The following principles govern how information enters shared reasoning, how conclusions develop and what authority those conclusions carry.
+These principles govern cross-domain reasoning while preserving interpretable contributions, legitimate participation and distinct authority over conclusions and actions.
 
 ## 1. Computational sovereignty
 
@@ -8,7 +8,7 @@ Participation preserves each domain’s control over its protected source state,
 
 ## 2. Situated and attributable knowledge
 
-Every contribution has an origin and conditions of interpretation. Derived claims must remain traceable to the evidence and transformations that support them. Abstraction may change the form of a contribution, but its evidential basis and limitations remain relevant to what can legitimately be inferred from it.
+Every contribution has an origin and conditions of interpretation. Derived claims must remain traceable to the evidence and transformations that support them. Abstraction may change a contribution’s form, but its evidential basis and limitations still constrain inference.
 
 ## 3. Dependency-aware inference
 
@@ -28,7 +28,7 @@ Applicable restrictions remain binding through exchange, abstraction and derivat
 
 ## 7. Evidence-grounded emergence
 
-Fields are constituted through justified relationships among attributable contributions under the rules governing participation. Their existence requires an evidential and contextual basis. Administrative boundaries and predefined scenarios alone are insufficient grounds for constitution. The wider lattice develops through relationships among domains and Fields while preserving the distinct contexts on which its inferences depend.
+Fields require justified evidential and contextual relationships among attributable contributions under participation rules. Administrative boundaries and predefined scenarios alone are insufficient. The wider lattice develops through relationships among domains and Fields while preserving the distinct contexts on which its inferences depend.
 
 ## 8. Recursive, noncommanding inquiry
 
