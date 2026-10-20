@@ -10,7 +10,7 @@ StrataDOME is a cross-sovereign epistemic protocol under development by ONTOGENY
 
 ## Purpose
 
-Operational conditions extend across institutional boundaries, while the evidence required to understand them remains distributed among organizations, infrastructure operators, sensors and human participants. Each observes a partial situation through its own methods, responsibilities and interpretive context. Dependencies and emerging conditions may become apparent only through relationships among these separate observations.
+Operational conditions cross institutional boundaries, while evidence remains distributed among organizations, sensors and human participants. Relationships among these partial observations may reveal dependencies and emerging conditions not apparent in isolation.
 
 StrataDOME addresses the computational problem of reasoning across those relationships while retaining the provenance, uncertainty and authority constraints of the contributing domains. Its objective is shared situational understanding that can develop across institutions without requiring centralized custody of their protected source material or consolidation of their decision rights.
 
