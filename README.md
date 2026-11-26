@@ -38,7 +38,7 @@ The Python reference implementation is under active development. It includes mec
 
 Complete cross-node lifecycle integration has not yet been verified. The [published validation snapshot](docs/validation.md) documents 81 focused tests and 10 specification and traceability checks from a specific implementation revision. It is not a measure of end-to-end performance or deployment readiness.
 
-This repository documents the architecture and its development. The implementation remains in a separate private repository; the public material is not yet an interoperable specification or an open-source implementation.
+This repository documents the architecture and its development. The implementation remains in a private repository.
 
 ## Documentation
 
