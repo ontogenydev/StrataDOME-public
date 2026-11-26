@@ -12,7 +12,7 @@ StrataDOME is a cross-sovereign epistemic protocol under development by [ONTOGEN
 
 The state of a distributed system is rarely observable from any one point within it. An institution can hold evidence of a condition whose significance becomes apparent only when it is examined in relation to evidence held elsewhere. In many settings, the institutions capable of establishing that relationship operate under different jurisdictions, security policies and local models of the world.
 
-StrataDOME addresses the problem at the level of the epistemic protocol. Participating domains exchange bounded representations of what they know and use the resulting shared state to determine where further information is needed. The intended scope extends across computational and institutional domains, including cyber-physical infrastructure. The protocol does not depend on a particular industry, model or operational application.
+StrataDOME addresses the problem at the level of the epistemic protocol. Participating domains exchange bounded representations of what they know and use the resulting shared state to determine where further information is needed.
 
 ## Cybernetic architecture
 
