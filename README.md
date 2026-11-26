@@ -6,45 +6,48 @@
 
 **Strategic Distributed Operational Mapping & Epistemics**
 
-StrataDOME is a cross-sovereign epistemic protocol under development by [ONTOGENY](https://ontogenyai.com "Open link"). It is designed to support distributed cognition across autonomous institutional and technical domains, enabling cross-domain inference under explicit constraints on disclosure, derivation and authority.
+StrataDOME is a cross-sovereign epistemic protocol under development by [ONTOGENY](https://ontogenyai.com). Its purpose is to enable independently governed systems to establish and continually revise shared knowledge without surrendering control of their protected source state to a common authority.
 
 ## Purpose
 
-Operational conditions cross institutional boundaries, while evidence remains distributed among organizations, sensors and human participants. Relationships among these partial observations may reveal dependencies and emerging conditions not apparent in isolation.
+The state of a distributed system is rarely observable from any one point within it. An institution can hold evidence of a condition whose significance becomes apparent only when it is examined in relation to evidence held elsewhere. In many settings, the institutions capable of establishing that relationship operate under different jurisdictions, security policies and local models of the world.
 
-StrataDOME is designed to reason across those relationships while retaining the contributing domains’ provenance, uncertainty and authority constraints. Its objective is shared situational understanding without centralizing protected source material or consolidating decision rights.
+StrataDOME addresses the problem at the level of the epistemic protocol. Participating domains exchange bounded representations of what they know and use the resulting shared state to determine where further information is needed. The intended scope extends across computational and institutional domains, including cyber-physical infrastructure. The protocol does not depend on a particular industry, model or operational application.
 
-## Architectural approach
+## Cybernetic architecture
 
-The architecture organizes attributable contributions into shared epistemic contexts called Fields. Relationships among Fields and participating domains form a lattice through which local observations can support broader inference and broader hypotheses can direct further inquiry.
+StrataDOME is concerned with the regulation of distributed epistemic state through feedback.
 
-The central mechanism is cross-domain interferometry: the evaluation of agreement, divergence and dependence among selectively shared epistemic representations. Corroboration may strengthen an inference; contradiction may expose incompatible assumptions or missing context. Dependence must also be examined, since accounts derived from a common source cannot automatically be treated as independent evidence.
+An accountable participant (a **Cell**) contributes an attributable **Signal** under the authority of its domain. Where the conditions for shared cognition are established, an emergent **Field** maintains a bounded epistemic state. Receiving methods evaluate admitted Signals in relation to the evidence already represented within that Field. This process, termed *interferometric cognition*, accounts for the dependence between contributions and preserves material disagreement. Changes to the Field's state occur through recorded epistemic transitions.
 
-This process is recursive. Unresolved relationships generate Queries seeking information capable of distinguishing between interpretations. Participating domains evaluate those requests under their own authority and disclosure conditions. Their responses return to the reasoning process, where they may support, revise or invalidate a hypothesis.
+The state itself informs subsequent inquiry. A material gap can give rise to a **Query** directed towards a domain capable of supplying relevant information. That domain determines what it is authorized to disclose. A substantive response returns to the receiving Field for evaluation, after which the original question is reassessed. Further inquiry is subject to explicit stopping conditions.
+
+The same protocol can operate between Fields. Their derived contributions and governed relationships form an evolving, sparse **Lattice** through which shared knowledge can develop across contexts and scales. Corrections to earlier evidence are intended to propagate through its known dependants, allowing established conclusions to be reevaluated as their basis changes.
+
+The feedback loop operates on epistemic state. Any use of its conclusions to initiate an operational or physical effect requires independent authority outside that loop.
 
 ## Computational sovereignty
 
-The design preserves each domain’s authority over its protected source state and the conditions of its participation. Contributions and derived claims remain subject to their provenance, interpretive context, uncertainty and applicable restrictions. Transformation does not itself authorize broader disclosure or use. The [technical overview](docs/technical-overview.md) describes the enforcement boundary and current assurance limits.
+Each domain retains control of its protected source state and the terms on which it participates. Disclosure is evaluated for the particular exchange, and a derived contribution remains subject to the applicable restrictions of its sources. The receiving domain makes its own determination about acceptance within those limits.
 
-Release, acceptance and action are distinct decisions. Evidence may justify a conclusion without conferring authority to act upon it. The lattice’s capacity to relate information across domains therefore carries no inherent jurisdiction over its participants.
+The architecture does not require a universal data owner or a central service with access to the entire Lattice. Its enforcement and assurance boundaries are discussed in the [technical overview](docs/technical-overview.md).
 
 ## Development status
 
-Core protocol mechanisms have been implemented for controlled exchange and traceable derivation under source-defined constraints. Integration and validation remain in progress. A successful complete cross-domain lifecycle has not yet been verified, and full conformance remains outstanding. No production readiness or operational deployment is claimed.
+The Python reference implementation is under active development. It includes mechanisms for governed Query formation, persistent lifecycle state, bounded delivery and receiver acknowledgement, alongside Field state transitions and operation-specific sovereignty validation.
 
-The published [validation snapshot](docs/validation.md) reports 81 focused tests and 10 specification and traceability checks passed. Their scope and remaining evaluation requirements are described with the results.
+Complete cross-node lifecycle integration has not yet been verified. The [published validation snapshot](docs/validation.md) documents 81 focused tests and 10 specification and traceability checks from a specific implementation revision. It is not a measure of end-to-end performance or deployment readiness.
 
-This repository contains public documentation of the architecture, design principles and development status. The implementation is maintained separately in a private repository. The public material provides an architectural account rather than a complete implementable protocol specification.
+This repository documents the architecture and its development. The implementation remains in a separate private repository; the public material is not yet an interoperable specification or an open-source implementation.
 
 ## Documentation
 
-- [Architecture overview](https://github.com/ontogenydev/StrataDOME-public/blob/main/docs/architecture.md "Open link"): principal components and their relationships
-- [Design principles](https://github.com/ontogenydev/StrataDOME-public/blob/main/docs/principles.md "Open link"): constraints governing participation, inference and authority
-- [Implementation status](https://github.com/ontogenydev/StrataDOME-public/blob/main/docs/implementation-status.md "Open link"): implemented capabilities and outstanding validation
-- [Validation evidence](docs/validation.md): dated test results, their scope and outstanding evaluation
-- [Technical overview](https://github.com/ontogenydev/StrataDOME-public/blob/main/docs/technical-overview.md "Open link"): further technical description
+- [Architecture](docs/architecture.md): Cells, Signals, Fields, the Lattice and recursive feedback
+- [Design principles](docs/principles.md): the obligations governing epistemic state and sovereign participation
+- [Technical overview](docs/technical-overview.md): runtime architecture, disclosure boundaries and relationship to prior work
+- [Implementation status](docs/implementation-status.md): implemented components and the integration objective
+- [Validation evidence](docs/validation.md): dated results and their scope
 
 ## Rights and permissions
 
-See [COPYRIGHT.md](COPYRIGHT.md) for rights and permissions.
-
+See [COPYRIGHT.md](COPYRIGHT.md).

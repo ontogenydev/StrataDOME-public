@@ -1,49 +1,63 @@
 # Technical overview
 
-## Runtime
+## Reference implementation
 
-The reference implementation is a Python system with explicit package boundaries. Protocol and provenance sit inside the semantic core; infrastructure adapters point inward toward those contracts; runtime composition remains separate from both. This keeps implementation technology from becoming semantic authority.
+The current reference implementation is written in Python. Protocol semantics and provenance are separated from infrastructure adapters. Runtime composition binds concrete services to those interfaces without giving the transport or storage layer authority over epistemic state.
 
-## Persistence
+Local persistence uses SQLite. Sender lifecycle state, delivery-attempt records and the durable receiver record have distinct roles. Authenticated IPv4 loopback HTTP is the reference transport used for local integration work. It is not a requirement of the architecture or evidence of wide-area deployment.
 
-Local persistence uses bounded SQLite adapters. Sender-side state is kept separate from the receiver's durable record, and delivery attempts are tracked independently of both. Persistence adapters do not own semantic authority.
+## State transitions and epistemic methods
 
-## Transport
+The architecture represents Field Epistemic State as a versioned, bounded body of shared cognition. An admitted Signal is evaluated in the context of the receiving Field. The declared epistemic method proposes a relation to the proposition under examination; it does not write the Field's state directly.
 
-Current integration work uses authenticated IPv4 loopback HTTP as a deliberately narrow reference transport.
+The receiving transition mechanism is responsible for validating the input and the resulting epistemic effect, including relevant dependence and disclosure constraints. A transition records its basis and the method through which it was obtained. Abstention leaves the proposition's belief state unchanged but can still provide a basis for a Query.
 
-## Authority checks
+The initial implementation uses a deterministic method boundary. This provides a tractable basis for inspecting transitions and replaying their recorded lineage. The design permits additional methods, including model-mediated evaluation, within that boundary. No universal confidence calculus or general inference-accuracy claim follows from this arrangement.
 
-Before a protected operation proceeds, the runtime rechecks that the exact use being attempted is still permitted in its current context. A prior permission does not become a standing entitlement. Transforming the material does not automatically broaden what may be done with it.
+## Query lifecycle and persistence
 
-## Query lifecycle
+Query planning begins from a qualified gap in Field state. Preparation determines the bounded request and the conditions governing its issuance. Delivery is tracked separately from registration, and the receiving side must persist its acknowledgement before the lifecycle proceeds to the relevant confirmation stage.
 
-A Query begins as an unresolved gap in shared understanding. It is registered before delivery and must be durably acknowledged by the receiving side before it can contribute to later shared state. Each stage can be verified and resumed independently.
+A delivery receipt records what the receiving endpoint acknowledged. It does not establish the admissibility or truth of a substantive response. Incorporating that response into shared state requires epistemic evaluation and an attributable transition.
 
-## Evidence discipline
+The longer-term feedback mechanism links response admission to reevaluation of the gap. Further Queries must inherit the relevant constraints and acquisition budgets. The current integration objective concerns the governed preparation-to-confirmation path; it is not a completed demonstration of unrestricted recursive cognition.
 
-Runtime evidence is kept at the level it actually proves. Successful transport proves only transport. A persisted receipt proves receipt, not acceptance or completion. Partial integration results stay partial.
+## Sovereignty and governed crossing
 
-## Disclosure and enforcement boundaries
+The source-side boundary separates declarative disclosure conditions from their evaluation and enforcement. A source-local sovereignty resolver determines the applicable disposition, which a Gateway enforces when a contribution crosses the domain boundary. The recipient then evaluates acceptance under its own rules. Receipt cannot broaden the source's release.
 
-Operation-specific authority checks govern actions taken through the participating runtime. Provenance and restriction records make the basis of a permitted operation inspectable; they do not make a restriction self-enforcing after information is copied into a system outside that boundary. Deployment assurance therefore depends on the integrity of the enforcing runtime, its policy inputs and the receiving environment. Authentication and integrity checks establish properties of an exchange, not the truth of a contribution or the future conduct of its recipient.
+Protected use requires an authorization appropriate to the particular object, recipient, purpose and current context. A previous release or Field membership is not sufficient to authorize a different use. Derivation must preserve sufficient lineage and effective restrictions for downstream operations to be evaluated.
 
-Local source retention also does not establish cumulative privacy. Several individually permitted releases can jointly reveal protected information, including when combined with outside knowledge or information shared among recipients. The design requires disclosure to be considered across related releases and available recipient and purpose context, rather than treating each operation as an isolated decision. This does not imply complete visibility into a recipient’s outside knowledge. The public evidence does not establish a quantitative leakage bound, a differential-privacy guarantee or a validated defence against arbitrary reconstruction from accumulated outputs.
+The architecture governs operations mediated by participating runtimes. It cannot enforce the future conduct of a recipient that has copied information outside that boundary. Authentication and integrity checks establish properties of the exchange, not the factual reliability of the material exchanged. Deployment assurance therefore depends on the enforcing runtime and the validity of its policy inputs, among other trust assumptions.
 
-Queries are themselves disclosures: their content, destination or pattern may reveal what a participant knows, suspects or intends to investigate. Query confidentiality is a design requirement alongside response confidentiality. The published localhost transport and lifecycle tests do not establish protection against traffic analysis, recipient inference or disclosure through Query metadata. No claim of anonymous or cryptographically private querying is made here.
+## Cumulative disclosure and Query confidentiality
+
+A domain can retain its source records and still disclose sensitive information indirectly. An individually permissible answer can become revealing when combined with previous releases or information already known to the recipient. The design requires cumulative disclosure evaluation against the available recipient and purpose context, including related Queries. It cannot assume visibility into everything a recipient knows.
+
+The request itself can expose information about the sender. Query content and metadata must therefore be considered within the disclosure boundary. The published results do not establish resistance to traffic analysis or arbitrary reconstruction, and no quantitative privacy guarantee has been demonstrated.
+
+## Correction and recursive dependence
+
+A correction or retraction creates a successor record rather than rewriting the issued predecessor. Known dependent claims must be reevaluated against the change in evidential standing. Revision of a disclosure authorization is a distinct event: withdrawal of the right to rely on an object does not establish the falsity of its content.
+
+Field-derived Signals retain their material evidence ancestry across crossings. This is necessary because a contribution can recur within the Lattice through several distinct paths. If the same underlying evidence returns to a Field in derived form, its circulation must not be mistaken for an independent source of support.
+
+The intended correction mechanism is bounded by known lineage and reachable participants. The public validation does not demonstrate complete correction propagation under network partition or malicious suppression.
 
 ## Adversarial scope
 
-The relevant risks extend beyond accidental errors to participants that submit false or misleading evidence, conceal dependence, collude, probe disclosure limits or attempt to poison shared reasoning. A well-formed, attributable contribution can still be false. The design requires suspected manipulation or poisoned evidence to be quarantined, contested or represented as uncertain, according to the applicable rules. Suspicion does not itself establish falsity.
+The protocol must address the possibility that an authorized participant contributes misleading information or conceals its dependence on another source. Valid authentication does not make such a contribution reliable. The design preserves the ability to contest evidence and represent unresolved standing, with the treatment of suspected manipulation governed by the applicable rules.
 
-These requirements should not be read as demonstrated resistance to malicious participants. The public evidence does not establish a complete adversary model with corruption thresholds, collusion bounds or security proofs. It also does not demonstrate robust inference under coordinated deception or compromised runtimes. Those claims require explicit assumptions and adversarial evaluation before deployment assurance can be made.
+Resistance to coordinated deception, inference poisoning and disclosure probing remains a matter for explicit threat modelling and adversarial evaluation. No security proof or general robustness guarantee is established by the published tests.
 
 ## Relationship to established work
 
-The constituent problems have substantial prior art. [Dong, Berti-Equille and Srivastava’s work on source dependence](https://www.vldb.org/pvldb/vol2/vldb09-pvldb47.pdf) studies truth discovery when sources may copy one another. [Federated analytics](https://research.google/blog/federated-analytics-collaborative-data-science-without-data-collection/) computes across locally held data without collecting the underlying records centrally. [Secure multiparty computation](https://csrc.nist.gov/Projects/pec) addresses joint computation over parties’ inputs under cryptographic security assumptions. [International Data Spaces](https://internationaldataspaces.org/wp-content/uploads/IDS-Reference-Architecture-Model-3.0-2019.pdf) addresses data sovereignty, controlled exchange and trust among participants.
+StrataDOME draws on problems with substantial prior art. [Dong, Berti-Equille and Srivastava](https://www.vldb.org/pvldb/vol2/vldb09-pvldb47.pdf) examine source dependence in truth discovery. [Federated analytics](https://research.google/blog/federated-analytics-collaborative-data-science-without-data-collection/) addresses computation over locally held data. [Secure multiparty computation](https://csrc.nist.gov/Projects/pec) provides cryptographic approaches to joint computation under specified security assumptions. [International Data Spaces](https://internationaldataspaces.org/wp-content/uploads/IDS-Reference-Architecture-Model-3.0-2019.pdf) addresses controlled data exchange and data sovereignty.
 
-StrataDOME’s stated focus is the combination of attributable inference, persistent uncertainty, directed inquiry and distinct disclosure and action authority across institutional domains. This is an architectural emphasis rather than a claim that dependency-aware reasoning or data sovereignty is new. No comparative benchmark or equivalence to MPC security guarantees is claimed; those comparisons require defined workloads, common assumptions and measured results.
+StrataDOME's architectural focus is the coupling of governed epistemic exchange to persistent shared state and recursively directed inquiry across independently governed domains. The feedback mechanism is intended to operate across Field relationships while retaining the origin and restrictions of the contributing evidence. This integration is the subject of the research; it is not a claim that the constituent techniques are individually new.
+
+Comparative performance and assurance remain empirical questions. No equivalence to secure multiparty computation or general advantage over conventional federation has been demonstrated.
 
 ## Public specification boundary
 
-The descriptions here explain roles, relationships and selected implementation behavior. Normative record schemas, complete state-transition rules and a reproducible definition of the inference procedure are not published in this repository. It is therefore not currently sufficient to build an interoperable implementation or verify full conformance from public materials alone. Published test summaries provide bounded evidence, not a substitute for those artifacts.
+This repository explains the architecture and selected implementation mechanisms. The normative schemas, complete state-transition rules and executable inference methods have not been published. An independent interoperable implementation or full conformance assessment cannot yet be derived from this material alone.
