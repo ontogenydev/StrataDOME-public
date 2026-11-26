@@ -1,45 +1,45 @@
 # Design principles
 
-These are architectural obligations for the StrataDOME protocol. They describe how the system is intended to behave, rather than serving as evidence that every obligation has been implemented or verified.
+These principles guide implementation. See [implementation status](implementation-status.md) for progress.
 
 ## 1. Computational sovereignty
 
-A domain retains authority over its protected source state and local inference. It determines its participation and the permissible extent of disclosure. Shared knowledge does not require a transfer of ownership over the underlying material.
+Each domain controls its protected source state, local inference, disclosure and participation. Shared cognition does not transfer ownership of source material.
 
 ## 2. Attribution and provenance
 
-The standing of a contribution depends on its evidential basis and the context in which it was produced. A derived claim must retain sufficient lineage to establish that basis and the transformations through which it was obtained. The original record remains part of the history when a correction creates a successor.
+Contributions must retain their source and context. Derived claims must remain traceable to supporting evidence and transformations. Corrections preserve the original record.
 
 ## 3. Conservation of evidential independence
 
-Repeated circulation of information must not manufacture corroboration. Issuance by another participant or transmission through another Field does not establish the independence of a contribution derived from existing evidence. Unknown dependence remains unresolved until a justified determination is made.
+Repeated reports derived from the same evidence do not constitute independent corroboration. Passing a contribution through another participant or Field does not change its source dependence. Unknown dependence remains unresolved.
 
 ## 4. Preservation of uncertainty
 
-The protocol must accommodate incompatible interpretations without requiring them to converge prematurely. Refusal to disclose information is not evidence against a proposition. Source unavailability affects the Field's assessment of its coverage and the current standing of its evidence.
+The protocol preserves uncertainty and incompatible interpretations without forcing consensus. Refusal or silence alone does not constitute evidence for or against the underlying proposition. Unavailable sources affect evidential coverage and currentness.
 
 ## 5. Independent authority
 
-A Field's epistemic standing cannot confer operational authority. A source's permission to disclose information is specific to that release; receiving-side acceptance remains a separate determination. Acting on a conclusion requires authorization appropriate to the contemplated action, regardless of how strongly the conclusion is supported.
+Permission to disclose information is specific to the release. Recipient acceptance requires a separate decision. Even a well-supported conclusion does not authorize an operational action.
 
 ## 6. Continuity of disclosure constraints
 
-Derivation cannot circumvent the restrictions applicable to the underlying material. A change of form or context requires the resulting use to be evaluated against the relevant upstream restrictions. Related disclosures must also be evaluated in combination for the risk of exposing information beyond the authorized scope.
+Derived information remains subject to applicable source restrictions. Related disclosures must be evaluated together for the risk of unauthorized exposure.
 
 ## 7. Emergence and decentralization
 
-A Field must arise from justified relationships in the live epistemic context. It cannot be instantiated merely by defining an administrative category. Its continuation depends on the persistence of the basis for its existence. The Lattice emerges from the relationships among Fields and Cells without requiring a single authority to own their state.
+Fields require a justified basis for constitution and persistence. Administrative categories alone are insufficient. The Lattice emerges from relationships among Fields and Cells without a common owner of their state.
 
 ## 8. Bounded epistemic feedback
 
-The shared epistemic state informs the formation of Queries. Returned information enters the same governed evaluation process as other contributions. After a response, the system reassesses the gap that prompted the request; new inquiry requires a continuing justification within the applicable acquisition and disclosure limits.
+Shared epistemic state guides Queries. Returned contributions are evaluated against the original gap. Further inquiry requires justification and remains subject to acquisition and disclosure limits.
 
-This principle also applies to knowledge already established. Corrections and changes in currentness must be reflected in the standing of known dependent conclusions. Revising a conclusion does not authorize rewriting the historical record.
+When evidence changes, known dependent conclusions require reevaluation. Earlier records remain intact.
 
 ## 9. Method and substrate neutrality
 
-The protocol is independent of a particular inference model, transport or deployment technology. A declared epistemic method operates within the receiving transition mechanism and has no independent authority to change shared state. Models and agents participate through bounded interfaces subject to the same constraints as other computational components.
+The protocol is independent of particular models, transports and deployment technologies. Epistemic methods operate within the receiving transition mechanism. Models and agents have no independent authority to alter shared state.
 
 ## Assurance
 
-The practical enforcement of these principles depends on the implementation and the trust assumptions of its deployment. See the [technical overview](technical-overview.md) for those boundaries and [validation evidence](validation.md) for the scope of the published tests.
+Enforcement depends on the runtime and deployment trust assumptions. See the [technical overview](technical-overview.md) and [validation evidence](validation.md).

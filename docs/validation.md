@@ -4,32 +4,30 @@
 
 **Implementation commit:** `19f318597337864c805a949287e5ba11485ed13a`  
 **Timezone:** UTC-05:00  
-**Working tree:** clean at validation start and after the focused run  
+**Working tree:** clean before and after the focused run  
 **Host environment:** Microsoft Windows NT 10.0.26200.0  
 **Python:** 3.14.6
 
-The pytest version was not separately recorded. The commands and sanitized output are preserved in [validation-log-2026-10-03.txt](validation-log-2026-10-03.txt).
+The pytest version was not recorded. See the [validation log](validation-log-2026-10-03.txt) for commands and sanitized output.
 
 ## Specification and traceability checks
-
-The specification and traceability validator reported:
 
 - 10 of 10 checks passed
 - 0 errors
 - 0 warnings
 - 1 notice: a registered extraction-package archive was absent from the repository
 
-The result establishes passage of the registered checks at this revision. It does not independently establish the correctness of the specification or conformance with all of its requirements.
+These checks do not verify full protocol conformance.
 
 ## Focused implementation tests
 
-The selected test files exercise record bindings, Query lifecycle records and delivery-interface contracts.
+The tests cover record bindings, Query lifecycle records and delivery interfaces.
 
 - 81 tests passed
 - 0 failures
-- Reported execution time: 17.22 seconds
+- Execution time: 17.22 seconds
 
-This is the duration of the selected test run, not a protocol latency or throughput benchmark. The tests do not establish successful operation of the complete cross-domain lifecycle.
+The reported duration is for the selected test suite. It is not a protocol performance benchmark.
 
 ## Commands executed
 
@@ -42,10 +40,10 @@ python -B -m pytest -q -p no:cacheprovider \
   tests/implementation/test_query_delivery_ports.py
 ```
 
-## Scope of the record
+## Scope
 
-This snapshot is project-reported evidence for the recorded implementation revision. The reference implementation and selected tests are not available in this public repository, so readers cannot independently reproduce the run from the published materials.
+These results apply to the recorded revision and selected tests. The implementation and tests are private, so the run is not independently reproducible from this repository.
 
-A verified complete cross-node lifecycle and repeatability remain outstanding. The published record contains no measured assessment of inference accuracy, uncertainty calibration, cumulative leakage or resistance to coordinated manipulation. Independent evaluation has not been reported here.
+The complete cross-domain lifecycle remains unverified. This snapshot contains no benchmarks for inference accuracy, uncertainty calibration, cumulative leakage or resistance to coordinated manipulation. It reports no independent evaluation.
 
-See [implementation status](implementation-status.md) for the current integration objective.
+See [implementation status](implementation-status.md) for current progress.
