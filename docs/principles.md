@@ -12,11 +12,11 @@ The standing of a contribution depends on its evidential basis and the context i
 
 ## 3. Conservation of evidential independence
 
-Repeated circulation of information must not manufacture corroboration. A contribution derived from evidence already represented in a Field cannot be counted as independent solely because it was issued by another participant or passed through another Field. Unknown dependence remains unknown until a justified determination can be made.
+Repeated circulation of information must not manufacture corroboration. Issuance by another participant or transmission through another Field does not establish the independence of a contribution derived from existing evidence. Unknown dependence remains unresolved until a justified determination is made.
 
 ## 4. Preservation of uncertainty
 
-The protocol must accommodate incompatible interpretations without requiring them to converge prematurely. Refusal to disclose information is not evidence against a proposition. An unavailable source instead affects what the Field can establish about its coverage and the current standing of its evidence.
+The protocol must accommodate incompatible interpretations without requiring them to converge prematurely. Refusal to disclose information is not evidence against a proposition. Source unavailability affects the Field's assessment of its coverage and the current standing of its evidence.
 
 ## 5. Independent authority
 
@@ -24,7 +24,7 @@ A Field's epistemic standing cannot confer operational authority. A source's per
 
 ## 6. Continuity of disclosure constraints
 
-Derivation cannot circumvent the restrictions applicable to the underlying material. A change of form or context requires the resulting use to be evaluated against the relevant upstream restrictions. Related disclosures must also be considered together where their combination could expose information beyond the authorized scope.
+Derivation cannot circumvent the restrictions applicable to the underlying material. A change of form or context requires the resulting use to be evaluated against the relevant upstream restrictions. Related disclosures must also be evaluated in combination for the risk of exposing information beyond the authorized scope.
 
 ## 7. Emergence and decentralization
 

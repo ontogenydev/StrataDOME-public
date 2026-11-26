@@ -10,7 +10,7 @@ StrataDOME is a cross-sovereign epistemic protocol under development by [ONTOGEN
 
 ## Purpose
 
-The state of a distributed system is rarely observable from any one point within it. An institution can hold evidence of a condition whose significance becomes apparent only when it is examined in relation to evidence held elsewhere. In many settings, the institutions capable of establishing that relationship operate under different jurisdictions, security policies and local models of the world.
+The state of a distributed system is rarely observable from any one point within it. The significance of evidence held by one institution often depends on information held elsewhere. The institutions involved often operate under different jurisdictions, security policies and local models of the world.
 
 StrataDOME addresses the problem at the level of the epistemic protocol. Participating domains exchange bounded representations of what they know and use the resulting shared state to determine where further information is needed.
 
@@ -20,9 +20,9 @@ StrataDOME is concerned with the regulation of distributed epistemic state throu
 
 An accountable participant (a **Cell**) contributes an attributable **Signal** under the authority of its domain. Where the conditions for shared cognition are established, an emergent **Field** maintains a bounded epistemic state. Receiving methods evaluate admitted Signals in relation to the evidence already represented within that Field. This process, termed *interferometric cognition*, accounts for the dependence between contributions and preserves material disagreement. Changes to the Field's state occur through recorded epistemic transitions.
 
-The state itself informs subsequent inquiry. A material gap can give rise to a **Query** directed towards a domain capable of supplying relevant information. That domain determines what it is authorized to disclose. A substantive response returns to the receiving Field for evaluation, after which the original question is reassessed. Further inquiry is subject to explicit stopping conditions.
+The state itself informs subsequent inquiry. A **Query** requests information from a domain in response to a material gap in shared knowledge. That domain determines what it is authorized to disclose. A substantive response returns to the receiving Field for evaluation, after which the original question is reassessed. Further inquiry is subject to explicit stopping conditions.
 
-The same protocol can operate between Fields. Their derived contributions and governed relationships form an evolving, sparse **Lattice** through which shared knowledge can develop across contexts and scales. Corrections to earlier evidence are intended to propagate through its known dependants, allowing established conclusions to be reevaluated as their basis changes.
+The protocol extends to exchange between Fields. Their derived contributions and governed relationships form an evolving, sparse **Lattice** that supports shared cognition across contexts and scales. Corrections to earlier evidence are intended to propagate through its known dependants, allowing established conclusions to be reevaluated as their basis changes.
 
 The feedback loop operates on epistemic state. Any use of its conclusions to initiate an operational or physical effect requires independent authority outside that loop.
 

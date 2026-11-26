@@ -10,7 +10,7 @@ Local persistence uses SQLite. Sender lifecycle state, delivery-attempt records 
 
 The architecture represents Field Epistemic State as a versioned, bounded body of shared cognition. An admitted Signal is evaluated in the context of the receiving Field. The declared epistemic method proposes a relation to the proposition under examination; it does not write the Field's state directly.
 
-The receiving transition mechanism is responsible for validating the input and the resulting epistemic effect, including relevant dependence and disclosure constraints. A transition records its basis and the method through which it was obtained. Abstention leaves the proposition's belief state unchanged but can still provide a basis for a Query.
+The receiving transition mechanism is responsible for validating the input and the resulting epistemic effect, including relevant dependence and disclosure constraints. A transition records its basis and the method through which it was obtained. Abstention leaves the proposition's belief state unchanged. The need for a Query is assessed independently.
 
 The initial implementation uses a deterministic method boundary. This provides a tractable basis for inspecting transitions and replaying their recorded lineage. The design permits additional methods, including model-mediated evaluation, within that boundary. No universal confidence calculus or general inference-accuracy claim follows from this arrangement.
 
@@ -32,15 +32,15 @@ The architecture governs operations mediated by participating runtimes. It canno
 
 ## Cumulative disclosure and Query confidentiality
 
-A domain can retain its source records and still disclose sensitive information indirectly. An individually permissible answer can become revealing when combined with previous releases or information already known to the recipient. The design requires cumulative disclosure evaluation against the available recipient and purpose context, including related Queries. It cannot assume visibility into everything a recipient knows.
+Retaining source records does not prevent indirect disclosure. The design requires evaluation of related releases and Queries in combination against the available recipient and purpose context. The assessment remains limited by what is known about information already held by the recipient.
 
-The request itself can expose information about the sender. Query content and metadata must therefore be considered within the disclosure boundary. The published results do not establish resistance to traffic analysis or arbitrary reconstruction, and no quantitative privacy guarantee has been demonstrated.
+Query content and metadata fall within the disclosure boundary because of the risk of exposing information about the sender. The published results do not establish resistance to traffic analysis or arbitrary reconstruction, and no quantitative privacy guarantee has been demonstrated.
 
 ## Correction and recursive dependence
 
 A correction or retraction creates a successor record rather than rewriting the issued predecessor. Known dependent claims must be reevaluated against the change in evidential standing. Revision of a disclosure authorization is a distinct event: withdrawal of the right to rely on an object does not establish the falsity of its content.
 
-Field-derived Signals retain their material evidence ancestry across crossings. This is necessary because a contribution can recur within the Lattice through several distinct paths. If the same underlying evidence returns to a Field in derived form, its circulation must not be mistaken for an independent source of support.
+Field-derived Signals retain their material evidence ancestry across crossings. Multiple routes through the Lattice do not alter the origin of a contribution. The return of the same underlying evidence to a Field in derived form does not establish an independent source of support.
 
 The intended correction mechanism is bounded by known lineage and reachable participants. The public validation does not demonstrate complete correction propagation under network partition or malicious suppression.
 
