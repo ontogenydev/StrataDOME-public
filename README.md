@@ -14,7 +14,7 @@ The state of a distributed system is rarely observable from any one point within
 
 StrataDOME addresses the problem at the level of the epistemic protocol. Participating domains exchange bounded representations of what they know and use the resulting shared state to determine where further information is needed.
 
-## Cybernetic architecture
+## Protocol overview
 
 StrataDOME is concerned with the regulation of distributed epistemic state through feedback.
 
