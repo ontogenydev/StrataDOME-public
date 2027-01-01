@@ -1,57 +1,49 @@
 # Architecture
 
-StrataDOME is designed to regulate shared epistemic state across independently governed domains. Distributed observations inform shared conclusions, which in turn guide further inquiry. The protocol does not require a central controller with access to protected source state.
+StrataDOME separates three decisions: what a source may disclose, how a recipient evaluates the contribution and whether that evaluation warrants a change to shared state. Operational decisions remain outside the protocol.
 
-This document describes the intended architecture. See [implementation status](implementation-status.md) for current progress.
+This page describes the design. [Implementation status](implementation-status.md) identifies what the reference runtime has demonstrated.
 
 ## Participant Domains and Cells
 
-A Participant Domain governs its own source state, local inference and disclosure. A Cell is an accountable participant identity bound to a domain. Sensors and models contribute through accountable participants; producing information does not confer Cell status.
+A **Participant Domain** controls its protected records, local terminology, analysis and disclosure policy. A **Cell** is an accountable participant identity bound to a Domain. A sensor can supply a reading and a model can interpret it. Neither acquires the authority of a Cell by producing information.
 
-The source domain decides what to disclose. The recipient independently evaluates whether to accept a contribution.
+The source Domain decides whether to release a contribution under specific conditions. The recipient makes a separate admission decision. Admission permits evaluation without establishing the truth of the contribution.
 
 ## Epistemic Signals
 
-A Signal is an attributable epistemic act. It represents a contribution for evaluation by another participant rather than exposing a raw data feed.
-
-Signals retain their origin, derivation, context, uncertainty and applicable disclosure restrictions. Admission permits evaluation without establishing truth.
+An **Epistemic Signal** is an attributable contribution for a defined use. It carries information about its origin, derivation, context, uncertainty and disclosure restrictions. The source can contribute a result without disclosing every record used to produce it.
 
 ## Emergent Fields
 
-A Field forms when live relationships across domains meet the conditions for constitution. A predefined topic, geography or operational scenario is insufficient on its own.
+The system starts with **no Fields**. A topic, location or administrative category cannot create or reserve one. A Field requires a single attributable record that passes every constitution check and records an explicit decision to create the Field.
 
-Field Epistemic State (FES) records the standing of propositions and hypotheses against available evidence. It tracks evidence and source dependence separately and preserves unresolved alternatives. Gaps in FES guide further inquiry.
+The Field’s identity is distinct from its **Field Epistemic State (FES)**. The FES records the current standing of propositions and hypotheses, their supporting and conflicting evidence, and unresolved alternatives. It can change without changing the identity of the Field.
 
-A Field does not require centralized storage or possession of protected source records. Its boundaries evolve with its context. Lifecycle changes must preserve the relevant history and constraints.
+## Relational Inference
 
-## Interferometric cognition
+Relational Inference evaluates how an admitted Signal relates to existing claims and evidence. The receiving method considers agreement, contradiction and source dependence separately.
 
-Interferometric cognition evaluates relationships among contributions. Receiving methods assess Signals in context; the transition mechanism validates and records changes to FES.
+Consider two operators who report the same disruption:
 
-Two infrastructure operators reporting a disruption from the same telemetry feed do not provide two independent observations. Unknown source dependence does not establish independence.
+- If both reports derive from the same sensor reading, the second report adds no independent observation.
+- If the relationship between their sources is unknown, independence remains unestablished.
+- If the reports conflict, the Field can retain both interpretations and record the disagreement.
 
-Epistemic transitions distinguish reinforcement, contestation and abstention. Contested interpretations remain represented where warranted. Changes to belief and the need for further inquiry are assessed separately.
+The initial implementation uses a deterministic method. The protocol does not prescribe a single mathematical operator. A method proposes an evaluation; only the transition mechanism can validate and record a change to the FES.
 
-The protocol supports different epistemic methods. Interferometric cognition does not designate a fixed mathematical operator. The initial implementation uses a deterministic approach. Detection of concealed common sources and coordinated falsehoods requires further evaluation.
+A transition can reinforce a claim, contest it or abstain. Abstention leaves belief unchanged. Whether a gap warrants a Query is a separate decision.
 
 ## Recursive inquiry
 
-Queries close the feedback loop. A qualified gap in FES guides the selection of a source and the preparation of a bounded request.
+A **Query** specifies what information is missing, which source to ask and what limits apply. A request may end without an answer. If the source responds, the requester evaluates the contribution against the original gap. Inquiry stops when the gap is resolved, no remaining source can add relevant evidence or a limit is reached.
 
-The responding domain determines what to disclose. Returned contributions undergo evaluation before any change to FES. The Field then reassesses the original gap. Further inquiry remains subject to disclosure constraints, resource limits and stopping conditions. Unresolved gaps are valid outcomes.
-
-Previously established conclusions require reevaluation when their supporting evidence is corrected or loses validity. The historical record is retained.
+If an operator corrects the original reading, both reports may need review. The protocol preserves the earlier records and requires reevaluation of known dependent conclusions.
 
 ## The Lattice
 
-Fields exchange bounded representations of epistemic state. Derived contributions retain their origin and source dependence. The receiving Field evaluates them under the same protocol as other Signals. Repeated circulation does not confer independent evidential weight.
+The **Lattice** consists of relationships among Fields and Cells. A Field may exchange a derived Signal with another Field when the applicable disclosure conditions permit it. The receiving Field evaluates that Signal in its own context. Circulation does not make the evidence independent or transfer disclosure authority.
 
-The Lattice emerges from relationships among Fields and Cells. It supports reasoning across contexts and scales without owning a shared epistemic state of its own. The protocol does not require a complete view of the Lattice or a higher authority.
+A connection between Fields neither combines their membership nor constitutes a new Field. The Lattice has no shared assessment or governing authority of its own.
 
-Relationships between Fields do not combine their membership or disclosure rights. A new Field requires its own constitution.
-
-## Operational boundary
-
-StrataDOME is designed to function as an epistemic feedback layer within wider institutional and cyber-physical systems. Local sensing and control remain distinct from protocol-level cognition.
-
-The protocol governs the formation and revision of shared knowledge. Tasking, control and actuation require separate authorization.
+[Protocol diagram](../README.md#protocol-overview) · [Design principles](principles.md) · [Technical overview](technical-overview.md)

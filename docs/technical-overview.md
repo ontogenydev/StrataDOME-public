@@ -1,63 +1,67 @@
 # Technical overview
 
-## Reference implementation
-
-The reference implementation is written in Python. Protocol semantics and provenance are separate from transport and storage.
-
-Local persistence uses SQLite. Sender state, delivery attempts and receiver records are tracked separately. Local integration tests use authenticated IPv4 loopback HTTP. Wide-area operation remains unverified by the published results.
+The Python reference implementation separates protocol decisions from storage and transport. The [single-host integration test](milestones/query-confirmation-and-readback.md) used SQLite for persistence and authenticated HTTP over IPv4 loopback for delivery. These are implementation choices, not protocol requirements.
 
 ## State transitions and epistemic methods
 
-Field Epistemic State is bounded and versioned. Receiving methods evaluate admitted Signals against existing propositions and evidence. Methods do not write directly to Field state.
+The receiving runtime checks the origin, scope, validity and disclosure conditions of each Signal. It evaluates source dependence before assigning independent weight to evidence.
 
-The transition mechanism checks inputs, source dependence and disclosure restrictions before recording an epistemic effect. Each transition retains its evidential basis and method. Abstention leaves belief state unchanged. Query generation is assessed separately.
+[Relational Inference](architecture.md#relational-inference) uses a declared method to assess a Signal against a claim and its existing evidence. The method proposes a result. The transition mechanism checks the result and records the evidential basis, the method used and the resulting version of the Field Epistemic State (FES).
 
-The initial implementation takes a deterministic approach to support inspection and replay. The architecture permits other methods, including model-mediated evaluation. General inference accuracy and confidence calibration remain unverified.
+Two decisions remain separate:
+
+- **Effect on a claim.** The evidence may reinforce or contest the claim. The method may also abstain, leaving belief unchanged.
+- **Need for inquiry.** An unresolved gap may justify a Query even when the method abstains.
+
+The initial method is deterministic. A method failure is an error, not an abstention. It cannot authorize a state change.
 
 ## Query lifecycle and persistence
 
-Query planning begins with a qualified gap in Field state. Preparation defines the request and its issuance constraints. Registration and delivery are tracked separately. Confirmation requires a durable receiver acknowledgement.
+The sender prepares a Query for a defined gap, recipient and purpose. Preparation fixes the constraints on issuance. The runtime keeps the following records separate:
 
-A receipt establishes acknowledgement, not acceptance or truth. Substantive responses require evaluation before they affect Field state.
+| Record | Writer | What it establishes |
+| --- | --- | --- |
+| Delivery journal | Sender | Which delivery the sender initiated and what it observed |
+| Inbox receipt | Receiver | Which delivery the receiver recorded |
+| Confirmation records | Sender | Which state changes the sender committed after validating the delivery evidence |
 
-The feedback loop reassesses the gap after a response. Subsequent Queries inherit applicable constraints and budgets. Current integration work focuses on the preparation-to-confirmation path.
+In the integration test, the application verified that the sender’s journal, the returned receipt and the receiver’s stored receipt referred to the same delivery. Confirmation also checks current authorization, prerequisite records and disclosure restrictions. A successful HTTP response alone does not satisfy these checks.
 
-## Sovereignty and governed crossing
+The sender commits the [six confirmation records](milestones/query-confirmation-and-readback.md#the-six-records-in-publication-order) in one local transaction. The runtime compares the acknowledgment with the expected sequence of record references. The resulting Query state is `ISSUED`.
 
-Source domains evaluate and enforce their disclosure conditions. Recipients independently decide whether to accept contributions. Acceptance does not expand the original release.
+### Transaction boundary
 
-Authorization is specific to the protected object, recipient, purpose and current context. Prior access or Field membership is insufficient to authorize a different use. Derived contributions must retain applicable restrictions and provenance.
+The receiver can retain a receipt even if the sender has not completed confirmation. An interruption between those writes leaves separate questions: did the receiver record the delivery, and did the sender commit its state change? Evidence of either write alone cannot establish the other.
 
-Enforcement applies to operations within participating runtimes. Information copied outside that boundary is no longer subject to direct runtime enforcement. Authentication and integrity checks do not establish the truth of evidence.
+### Readback in the integration test
 
-## Cumulative disclosure and Query confidentiality
+The application reader checked the publication owner and prerequisite history. A separate read-only SQLite query retrieved the same records in stored order without using that reader. The test compared each result with the expected publication by reference, revision, digest and full canonical bytes. Canonical bytes are the exact serialized representation of a record.
 
-Retaining source records does not prevent indirect disclosure. Related releases and Queries must be assessed together against the recipient's purpose and known information.
+Both reads ran before the session closed. They tested retrieval of the committed records, not recovery after a restart. The [validation record](validation.md#query-issuance-and-readback) describes the test conditions.
 
-Query content and metadata also present disclosure risks. Resistance to traffic analysis and arbitrary reconstruction has not been demonstrated. No quantitative privacy guarantee has been established.
+## Enforcement limits
 
-## Correction and recursive dependence
+A source Domain decides whether a particular object may cross a boundary. Its decision depends on the recipient, purpose, scope, level of detail, validity period and permitted downstream use. Field membership and prior access do not authorize a new use.
 
-Corrections and retractions preserve the original record. Known dependent claims require reevaluation. Revoking permission to rely on a contribution does not establish its falsity.
+The receiving Domain separately evaluates whether to admit the contribution. Restrictions continue to apply to derived information. Once information leaves a participating runtime, that runtime cannot directly control copies held elsewhere.
 
-Derived Signals retain their evidence ancestry across Fields. Repeated circulation of the same evidence does not create independent support.
+### Cumulative disclosure and Query confidentiality
 
-Complete correction propagation under network partition or malicious suppression remains unverified.
+A series of individually permitted releases can reveal more than any one release. The runtime must consider what the recipient could infer from related releases and known context. The contents and timing of a Query may themselves reveal information about the requester.
 
-## Adversarial scope
+The available tests do not establish a quantitative privacy bound or resistance to traffic analysis, reconstruction or disclosure probing.
 
-Adversarial evaluation must account for false information and concealed source dependence, including from authorized participants. The protocol is designed to preserve contested evidence and unresolved interpretations.
+### Corrections and source dependence
 
-Resistance to coordinated deception, inference poisoning and disclosure probing requires further security evaluation. The published tests establish no general robustness guarantee.
+Corrections and retractions preserve the original record. Known dependent claims require reevaluation. Revoking permission to use evidence does not establish that the evidence was false.
+
+An authenticated source can still supply false information or conceal a common source. The tests do not establish resistance to coordinated deception or complete propagation of corrections during a network partition.
 
 ## Related research
 
-[Dong, Berti-Equille and Srivastava](https://www.vldb.org/pvldb/vol2/vldb09-pvldb47.pdf) examine source dependence in truth discovery. [Federated analytics](https://research.google/blog/federated-analytics-collaborative-data-science-without-data-collection/) addresses computation over locally held data. [Secure multiparty computation](https://csrc.nist.gov/Projects/pec) addresses joint computation under cryptographic security assumptions. [International Data Spaces](https://internationaldataspaces.org/wp-content/uploads/IDS-Reference-Architecture-Model-3.0-2019.pdf) addresses controlled exchange and data sovereignty.
+- [Integrating Conflicting Data: The Role of Source Dependence — Dong, Berti-Equille and Srivastava](https://www.vldb.org/pvldb/vol2/vldb09-pvldb47.pdf)
+- [Federated analytics — Google Research](https://research.google/blog/federated-analytics-collaborative-data-science-without-data-collection/)
+- [Privacy-enhancing cryptography — NIST](https://csrc.nist.gov/Projects/pec)
+- [Reference Architecture Model 3.0 — International Data Spaces Association](https://internationaldataspaces.org/wp-content/uploads/IDS-Reference-Architecture-Model-3.0-2019.pdf)
 
-StrataDOME combines governed epistemic exchange with persistent shared state and recursive inquiry. The research focuses on this integration, not the novelty of each constituent technique.
-
-No performance advantage over conventional federation or equivalence to MPC security guarantees has been demonstrated.
-
-## Publication status
-
-The implementation and full protocol specification are not published here.
+These references provide context. The reported tests include no comparative performance study or demonstration of cryptographic privacy guarantees.

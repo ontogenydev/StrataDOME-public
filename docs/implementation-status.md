@@ -1,30 +1,30 @@
 # Implementation status
 
-StrataDOME is under active development. End-to-end integration remains incomplete.
+The Python reference implementation completed the sequence from **Query preparation through confirmed issuance and readback** in one integration run on 31 December 2026. Four test Domain roles and two authenticated transport endpoints ran in one isolated worker on one host.
 
 ## Reference runtime
 
-Implemented components include:
+| Component | Implemented behavior |
+| --- | --- |
+| Field state and provenance | Links each state transition to its inputs, method and resulting state. |
+| Query preparation | Defines the request, recipient, disclosure conditions and resource limits for a specific information gap. |
+| Transport and persistence | Exchanges the Query over authenticated loopback HTTP. Records the sender’s delivery history and the receiver’s receipt separately. |
+| Confirmation | Checks delivery evidence, current authorization and disclosure restrictions before committing the six related records together. |
+| Application readback | Checks ownership and prerequisite history before returning the committed records. |
 
-- Record bindings and provenance
-- Field state and lifecycle transitions
-- Query planning, preparation and resource constraints
-- Operation-specific sovereignty checks
-- Bounded exchange formats and persistent sender and receiver records
-- Authenticated localhost transport for integration tests
+## Where the test ended
 
-## Integration objective
+The sender returned `ISSUED`. The application reader and a separate read-only SQLite query matched all six expected records before session close. The [engineering milestone](milestones/query-confirmation-and-readback.md) lists the records and revisions.
 
-The next milestone is a verified cross-node run covering Field state, Query preparation, delivery, durable receiver acknowledgement, lifecycle confirmation and subsequent Field state transition.
+The test verified delivery and the sender’s resulting state. It did not verify an answer to the Query or resolution of the original gap.
 
-The full sequence has not yet been verified in one successful run.
+## What remains to be established
 
-## Published evidence
+- **Response processing:** evaluate an authorized reply against the original gap and record whether the gap persists.
+- **Deployment boundaries:** repeat the exchange across separately administered hosts with independent storage and access controls.
+- **Failure handling:** verify the outcome after interruption between receipt and confirmation, including duplicate delivery and recovery.
+- **Coordination efficiency:** compare duplicate requests and collection effort with and without the protocol for the same information gap.
+- **Repeatability and performance:** measure repeated runs under defined workloads before drawing conclusions about latency, throughput or resource use.
+- **Assurance:** evaluate protocol conformance, inference quality and disclosure controls against explicit test criteria and a stated threat model.
 
-The [2026-10-03 validation snapshot](validation.md) records 81 focused tests and 10 specification and traceability checks passed at a specific revision. The tests cover record bindings, Query lifecycle records and delivery interfaces.
-
-These results do not verify the complete lifecycle or full runtime enforcement. The snapshot predates current development work.
-
-## Readiness
-
-End-to-end conformance, repeatability, performance benchmarks and threat-model-based security evaluation remain outstanding. StrataDOME is not production-ready. No operational deployment is claimed.
+The implementation is under development. The [validation record](validation.md) distinguishes this run from earlier component tests. Neither establishes production readiness.

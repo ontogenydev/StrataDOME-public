@@ -1,45 +1,43 @@
 # Design principles
 
-These principles guide implementation. See [implementation status](implementation-status.md) for progress.
+These constraints apply to the protocol. The [validation record](validation.md) describes the narrower set of behaviors tested to date.
 
 ## 1. Computational sovereignty
 
-Each domain controls its protected source state, local inference, disclosure and participation. Shared cognition does not transfer ownership of source material.
+Each Domain controls its protected records, local inference, participation and disclosure. Sharing an assessment does not transfer ownership of the source material.
 
 ## 2. Attribution and provenance
 
-Contributions must retain their source and context. Derived claims must remain traceable to supporting evidence and transformations. Corrections preserve the original record.
+A contribution must identify its origin and context. A derived claim must retain a traceable connection to its evidence and the transformations applied to it. A correction preserves the original record.
 
 ## 3. Conservation of evidential independence
 
-Repeated reports derived from the same evidence do not constitute independent corroboration. Passing a contribution through another participant or Field does not change its source dependence. Unknown dependence remains unresolved.
+Two reports derived from one observation do not count as independent corroboration. Routing a report through another Field does not change its origin. Unknown dependence remains unknown.
 
 ## 4. Preservation of uncertainty
 
-The protocol preserves uncertainty and incompatible interpretations without forcing consensus. Refusal or silence alone does not constitute evidence for or against the underlying proposition. Unavailable sources affect evidential coverage and currentness.
+A Field can retain conflicting interpretations. Refusal, silence and unavailability may limit what can be assessed. None, by itself, is evidence for or against the proposition under review.
 
 ## 5. Independent authority
 
-Permission to disclose information is specific to the release. Recipient acceptance requires a separate decision. Even a well-supported conclusion does not authorize an operational action.
+The source decides whether to disclose. The recipient decides whether to admit a contribution. Neither decision, nor the strength of a conclusion, authorizes an operational action.
 
 ## 6. Continuity of disclosure constraints
 
-Derived information remains subject to applicable source restrictions. Related disclosures must be evaluated together for the risk of unauthorized exposure.
+Derived information remains subject to applicable source restrictions. A disclosure decision must account for what the recipient could infer by combining related releases.
 
 ## 7. Emergence and decentralization
 
-Fields require a justified basis for constitution and persistence. Administrative categories alone are insufficient. The Lattice emerges from relationships among Fields and Cells without a common owner of their state.
+The system starts with no Fields. Field creation requires an attributable decision that satisfies all conditions for constitution. A category or template cannot substitute for that decision. Connections between Fields form a Lattice without transferring control of their state.
 
 ## 8. Bounded epistemic feedback
 
-Shared epistemic state guides Queries. Returned contributions are evaluated against the original gap. Further inquiry requires justification and remains subject to acquisition and disclosure limits.
+A Query must address a defined gap and operate within explicit limits. The requester evaluates any response against that gap. Further inquiry requires justification and may end with the gap unresolved.
 
-When evidence changes, known dependent conclusions require reevaluation. Earlier records remain intact.
+When evidence changes, known dependent conclusions require reevaluation.
 
 ## 9. Method and substrate neutrality
 
-The protocol is independent of particular models, transports and deployment technologies. Epistemic methods operate within the receiving transition mechanism. Models and agents have no independent authority to alter shared state.
+The protocol does not require a particular model, transport or storage engine. Methods operate within the receiving transition mechanism. Models and agents cannot independently authorize disclosure or write shared state.
 
-## Assurance
-
-Enforcement depends on the runtime and deployment trust assumptions. See the [technical overview](technical-overview.md) and [validation evidence](validation.md).
+[Architecture](architecture.md) · [Enforcement limits](technical-overview.md#enforcement-limits)
