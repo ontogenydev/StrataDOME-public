@@ -12,7 +12,7 @@ StrataDOME is a cybernetic protocol for maintaining a shared, recursively reeval
 
 ## Purpose
 
-StrataDOME coordinates data acquisition and evidence exchange across sovereign boundaries. Each participating Domain decides what it can disclose, to whom and for what purpose.
+StrataDOME coordinates data acquisition and epistemic exchange across sovereign boundaries. Each participating Domain decides what it can disclose, to whom and for what purpose.
 
 ## Development status
 
