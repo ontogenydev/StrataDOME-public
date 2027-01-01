@@ -8,7 +8,7 @@
 
 **Strategic Distributed Operational Mapping & Epistemics**
 
-StrataDOME is a protocol for maintaining a shared assessment across independently governed systems. [ONTOGENY](https://ontogenyai.com) develops the Python reference implementation.
+StrataDOME is a cybernetic protocol for maintaining a shared, recursively reevaluated assessment across independently governed systems. [ONTOGENY](https://ontogenyai.com) develops the Python reference implementation.
 
 ## Purpose
 
@@ -21,6 +21,8 @@ On 31 December 2026, a single-host integration test verified delivery of one Que
 The test verified issuance, not an answer to the Query. [Milestone report](docs/milestones/query-confirmation-and-readback.md) · [Implementation status](docs/implementation-status.md)
 
 ## Protocol overview
+
+StrataDOME draws on second-order cybernetics by incorporating the relationships between observing systems, their observations and the assessments they collectively construct into the process of inference itself.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/architecture/stratadome-end-to-end-dark.jpg">

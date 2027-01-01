@@ -1,5 +1,7 @@
 # Architecture
 
+StrataDOME draws on second-order cybernetics by incorporating the relationships between observing systems, their observations and the assessments they collectively construct into the process of inference itself.
+
 StrataDOME separates three decisions: what a source may disclose, how a recipient evaluates the contribution and whether that evaluation warrants a change to shared state. Operational decisions remain outside the protocol.
 
 This page describes the design. [Implementation status](implementation-status.md) identifies what the reference runtime has demonstrated.
